@@ -18,13 +18,17 @@ intro2ba/
 │   ├── guideline/
 │   │   └── Ecommerce_Fraud_Detection_Project_Announcement.pdf   # course guideline
 │   ├── report/                                         # report sections prepared by each member
+│   ├── data_dictionary.md                              # description of the original and synthetic columns
 │   └── feature_spec_da.md                              # features proposed from the exploratory analysis
 ├── models/                                             # trained model, decision thresholds and baseline metrics
 ├── notebooks/
 │   ├── cleaning/                                       # data cleaning with before and after comparisons
+│   │   └── download_and_clean_data.ipynb               # download of the Kaggle data and cleaning
 │   ├── data_generation/                                # development and checks of the data generator
+│   │   └── generate_fake_data.ipynb                    # generation of the synthetic contextual fields
 │   ├── eda/
-│   │   └── eda_kaggle.ipynb                            # exploratory analysis of the original Kaggle data
+│   │   ├── eda_kaggle.ipynb                            # exploratory analysis of the original Kaggle data (read first)
+│   │   └── eda_merged.ipynb                            # exploratory analysis of the data after synthetic generation
 │   ├── features/                                       # feature construction and selection
 │   ├── modeling_evaluation/                            # training, class imbalance handling, threshold selection, evaluation
 │   └── monitoring/                                     # drift and performance analysis
@@ -44,6 +48,15 @@ intro2ba/
 │   │       │   ├── volume_fraud_by_day.png             # legitimate volume, frauds and fraud rate by day
 │   │       │   └── volume_fraud_by_hour.png            # legitimate volume, frauds and fraud rate by hour of day
 │   │       └── merged/                                 # figures from the analysis of the data after synthetic generation
+│   │           ├── account_age_by_label.png            # sender and recipient account age by class
+│   │           ├── context_fields_fraud_rate.png       # fraud rate by distance, address mismatch and failed attempts
+│   │           ├── diagnostic_models.png               # ROC-AUC and AUC-PR of diagnostic models by feature group
+│   │           ├── feature_auc.png                     # single-feature AUC of Kaggle-derived and synthetic features
+│   │           ├── feature_correlation.png             # Spearman correlation between Kaggle-derived and synthetic features
+│   │           ├── geographic_patterns.png             # distance distribution and fraud rate by distance and address mismatch
+│   │           ├── psi_by_period.png                   # PSI of each feature by period of the proposed split
+│   │           ├── recipient_velocity.png              # fraud rate by recipient velocity and recency
+│   │           └── user_agent_by_label.png             # user-agent shares and fraud rate
 │   ├── final/                                          # final report (PDF) and presentation slides (PPTX)
 │   └── monitoring/                                     # Evidently monitoring reports
 ├── scripts/                                            # command-line scripts, e.g. data generation and stream replay
