@@ -1,0 +1,85 @@
+{
+  "train_end": 281,
+  "val_end": 335,
+  "scope": "transfer_cash_out",
+  "false_alert_cost": null,
+  "loss_fraction": 1.0,
+  "results": [
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5,
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing"
+        ]
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.4333253087029552,
+        "precision": 0.02354306942187137,
+        "recall": 0.9118705035971223,
+        "false_alerts": 21028,
+        "missed_frauds": 49
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 15,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5,
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing"
+        ]
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.41750113486075024,
+        "precision": 0.02132998745294856,
+        "recall": 0.9172661870503597,
+        "false_alerts": 23400,
+        "missed_frauds": 46
+      }
+    }
+  ]
+}

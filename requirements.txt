@@ -10,5 +10,10 @@ ipykernel
 
 # Each role adds its own dependencies below (pin the version you test with)
 # DE: faker
-# Modeling / Eval: xgboost, lightgbm, imbalanced-learn
+# Modeling / Eval
+catboost==1.2.10
+imbalanced-learn==0.14.0
+lightgbm==4.6.0
+joblib==1.6.0
+
 # MLOps: fastapi, uvicorn, streamlit, evidently

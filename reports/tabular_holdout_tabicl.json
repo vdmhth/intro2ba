@@ -1,0 +1,71 @@
+{
+  "model": "tabicl",
+  "version": "2.2.0",
+  "benchmark_report": "reports/tabular_benchmark_tabicl.json",
+  "scope": "transfer_cash_out",
+  "train_end": 281,
+  "val_end": 335,
+  "test_end": 399,
+  "stream_end": 743,
+  "selection_alert_budget_on_validation": 1000,
+  "results": [
+    {
+      "feature_set": "base",
+      "features": [
+        "amount_log",
+        "type",
+        "hour_sin",
+        "hour_cos",
+        "dest_prior_count",
+        "dest_recv_24h"
+      ],
+      "settings": {
+        "context_rows": 4096,
+        "context_frauds": 819,
+        "n_estimators": 1,
+        "device": "mps",
+        "checkpoint": "tabicl-classifier-v2-20260212.ckpt"
+      },
+      "threshold": 0.9680607318878174,
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.3875045400361489,
+        "alerts": 996,
+        "alert_rate": 0.002386680596957701,
+        "frauds_detected": 236,
+        "false_alerts": 760,
+        "precision": 0.23694779116465864,
+        "recall": 0.4244604316546763,
+        "missed_fraud_amount": 186190634.86,
+        "missed_fraud_amount_fraction": 0.24543579259319964
+      },
+      "test": {
+        "rows": 424920,
+        "frauds": 712,
+        "average_precision": 0.5084498332303463,
+        "alerts": 552,
+        "alert_rate": 0.0012990680598700933,
+        "frauds_detected": 332,
+        "false_alerts": 220,
+        "precision": 0.6014492753623188,
+        "recall": 0.46629213483146065,
+        "missed_fraud_amount": 230548919.48,
+        "missed_fraud_amount_fraction": 0.19441580150764529
+      },
+      "stream": {
+        "rows": 255266,
+        "frauds": 3752,
+        "average_precision": 0.5793672838962336,
+        "alerts": 2358,
+        "alert_rate": 0.009237422923538583,
+        "frauds_detected": 1647,
+        "false_alerts": 711,
+        "precision": 0.6984732824427481,
+        "recall": 0.43896588486140725,
+        "missed_fraud_amount": 1323611037.34,
+        "missed_fraud_amount_fraction": 0.22831139136704293
+      }
+    }
+  ]
+}
