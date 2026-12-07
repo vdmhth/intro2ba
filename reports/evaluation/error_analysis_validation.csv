@@ -1,0 +1,5 @@
+﻿period,transaction_type,total_frauds,detected_frauds,missed_frauds,recall,missed_fraud_amount,missed_fraud_amount_share,notes
+Validation,TRANSFER,278,184,94,0.6618705035971223,,,"At the saved 1,000-alert CatBoost validation budget; missed amount by type is unavailable."
+Validation,CASH_OUT,278,144,134,0.5179856115107914,,,"At the saved 1,000-alert CatBoost validation budget; missed amount by type is unavailable."
+Validation,ALL,556,328,228,0.5899280575539568,104145808.49,0.1372846119,Aggregate missed fraud amount and share are available; not split by transaction type.
+Test,ALL (aggregate only),712,431,281,0.6053370786516854,117327354.19,0.0989390523,The committed holdout report has no Test breakdown by transaction type.
