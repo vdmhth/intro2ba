@@ -1,0 +1,6 @@
+kpi,proposed_target,baseline_reference,notes
+Validation alerts,<=1000,989,Existing validation alert-budget selection
+Validation average precision,>=0.50,0.53444,PR-AUC / average precision
+Validation recall,>=0.58,0.58993,Positive-class recall
+Validation precision,>=0.30,0.33165,Precision among alerts
+Validation missed fraud amount fraction,<=0.15,0.13728,Value-weighted miss share

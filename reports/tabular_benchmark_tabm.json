@@ -1,0 +1,245 @@
+{
+  "model": "tabm",
+  "version": "0.0.3",
+  "reference": "reports/model_validation_option_a_retune.json",
+  "scope": "transfer_cash_out",
+  "train_end": 281,
+  "val_end": 335,
+  "train_rows": 1672907,
+  "validation_rows": 417316,
+  "validation_frauds": 556,
+  "results": [
+    {
+      "feature_set": "base",
+      "features": [
+        "amount_log",
+        "type",
+        "hour_sin",
+        "hour_cos",
+        "dest_prior_count",
+        "dest_recv_24h"
+      ],
+      "settings": {
+        "arch_type": "tabm-mini",
+        "n_blocks": 2,
+        "d_block": 128,
+        "k": 8,
+        "dropout": 0.1,
+        "epoch": 3,
+        "positive_weight": 16,
+        "device": "mps"
+      },
+      "average_precision": 0.3319356365475994,
+      "by_alert_budget": {
+        "500": {
+          "alerts": 492,
+          "frauds_detected": 192,
+          "precision": 0.3902439024390244,
+          "recall": 0.34532374100719426,
+          "missed_fraud_amount": 239739659.97999984,
+          "missed_fraud_amount_fraction": 0.31602391552861286,
+          "threshold": 0.6693791151046753
+        },
+        "1000": {
+          "alerts": 945,
+          "frauds_detected": 205,
+          "precision": 0.21693121693121692,
+          "recall": 0.368705035971223,
+          "missed_fraud_amount": 223651448.52999967,
+          "missed_fraud_amount_fraction": 0.29481649587720654,
+          "threshold": 0.6359489560127258
+        },
+        "2000": {
+          "alerts": 1996,
+          "frauds_detected": 255,
+          "precision": 0.12775551102204408,
+          "recall": 0.45863309352517984,
+          "missed_fraud_amount": 118710347.43999982,
+          "missed_fraud_amount_fraction": 0.15648353224026632,
+          "threshold": 0.49405965209007263
+        }
+      },
+      "fit_seconds": 14.845833833096549,
+      "validation_predict_seconds": 0.5054214170668274,
+      "single_row_median_ms": 2.632812538649887,
+      "single_row_latency_trials": 12
+    },
+    {
+      "feature_set": "base",
+      "features": [
+        "amount_log",
+        "type",
+        "hour_sin",
+        "hour_cos",
+        "dest_prior_count",
+        "dest_recv_24h"
+      ],
+      "settings": {
+        "arch_type": "tabm-mini",
+        "n_blocks": 2,
+        "d_block": 128,
+        "k": 8,
+        "dropout": 0.1,
+        "epoch": 6,
+        "positive_weight": 16,
+        "device": "mps"
+      },
+      "average_precision": 0.32242526164673946,
+      "by_alert_budget": {
+        "500": {
+          "alerts": 493,
+          "frauds_detected": 195,
+          "precision": 0.39553752535496955,
+          "recall": 0.35071942446043164,
+          "missed_fraud_amount": 219259529.07999992,
+          "missed_fraud_amount_fraction": 0.2890270842237864,
+          "threshold": 0.6457157135009766
+        },
+        "1000": {
+          "alerts": 934,
+          "frauds_detected": 209,
+          "precision": 0.22376873661670235,
+          "recall": 0.37589928057553956,
+          "missed_fraud_amount": 206681386.86,
+          "missed_fraud_amount_fraction": 0.2724466245919852,
+          "threshold": 0.5715429782867432
+        },
+        "2000": {
+          "alerts": 1989,
+          "frauds_detected": 265,
+          "precision": 0.13323278029160382,
+          "recall": 0.4766187050359712,
+          "missed_fraud_amount": 128200059.21000004,
+          "missed_fraud_amount_fraction": 0.16899283450190972,
+          "threshold": 0.38152602314949036
+        }
+      },
+      "fit_seconds": 24.28914866608102,
+      "validation_predict_seconds": 0.4610690410481766,
+      "single_row_median_ms": 2.209374972153455,
+      "single_row_latency_trials": 12
+    },
+    {
+      "feature_set": "full",
+      "features": [
+        "amount_log",
+        "type",
+        "hour_sin",
+        "hour_cos",
+        "dest_prior_count",
+        "dest_recv_24h",
+        "user_agent",
+        "orig_account_age",
+        "dest_account_age",
+        "address_mismatch",
+        "failed_attempts",
+        "distance_to_billing"
+      ],
+      "settings": {
+        "arch_type": "tabm-mini",
+        "n_blocks": 2,
+        "d_block": 128,
+        "k": 8,
+        "dropout": 0.1,
+        "epoch": 3,
+        "positive_weight": 16,
+        "device": "mps"
+      },
+      "average_precision": 0.40591177771522097,
+      "by_alert_budget": {
+        "500": {
+          "alerts": 494,
+          "frauds_detected": 232,
+          "precision": 0.46963562753036436,
+          "recall": 0.4172661870503597,
+          "missed_fraud_amount": 209713035.65999985,
+          "missed_fraud_amount_fraction": 0.2764429326052839,
+          "threshold": 0.7349708080291748
+        },
+        "1000": {
+          "alerts": 981,
+          "frauds_detected": 298,
+          "precision": 0.3037716615698267,
+          "recall": 0.5359712230215827,
+          "missed_fraud_amount": 119292715.12999976,
+          "missed_fraud_amount_fraction": 0.15725120713263283,
+          "threshold": 0.5853949189186096
+        },
+        "2000": {
+          "alerts": 1951,
+          "frauds_detected": 349,
+          "precision": 0.17888262429523322,
+          "recall": 0.6276978417266187,
+          "missed_fraud_amount": 75662687.40000045,
+          "missed_fraud_amount_fraction": 0.09973826914395542,
+          "threshold": 0.41664502024650574
+        }
+      },
+      "fit_seconds": 13.576808042009361,
+      "validation_predict_seconds": 0.8539440419990569,
+      "single_row_median_ms": 7.197645492851734,
+      "single_row_latency_trials": 12
+    },
+    {
+      "feature_set": "full",
+      "features": [
+        "amount_log",
+        "type",
+        "hour_sin",
+        "hour_cos",
+        "dest_prior_count",
+        "dest_recv_24h",
+        "user_agent",
+        "orig_account_age",
+        "dest_account_age",
+        "address_mismatch",
+        "failed_attempts",
+        "distance_to_billing"
+      ],
+      "settings": {
+        "arch_type": "tabm-mini",
+        "n_blocks": 2,
+        "d_block": 128,
+        "k": 8,
+        "dropout": 0.1,
+        "epoch": 6,
+        "positive_weight": 16,
+        "device": "mps"
+      },
+      "average_precision": 0.45914544654318323,
+      "by_alert_budget": {
+        "500": {
+          "alerts": 496,
+          "frauds_detected": 250,
+          "precision": 0.5040322580645161,
+          "recall": 0.44964028776978415,
+          "missed_fraud_amount": 172854542.53999996,
+          "missed_fraud_amount_fraction": 0.2278562059984365,
+          "threshold": 0.6800041794776917
+        },
+        "1000": {
+          "alerts": 996,
+          "frauds_detected": 320,
+          "precision": 0.321285140562249,
+          "recall": 0.5755395683453237,
+          "missed_fraud_amount": 99672424.39000022,
+          "missed_fraud_amount_fraction": 0.13138781388354875,
+          "threshold": 0.46494975686073303
+        },
+        "2000": {
+          "alerts": 1920,
+          "frauds_detected": 371,
+          "precision": 0.19322916666666667,
+          "recall": 0.6672661870503597,
+          "missed_fraud_amount": 70181774.50000036,
+          "missed_fraud_amount_fraction": 0.092513350432242,
+          "threshold": 0.29496341943740845
+        }
+      },
+      "fit_seconds": 25.34976925002411,
+      "validation_predict_seconds": 0.7595410000067204,
+      "single_row_median_ms": 3.47687496105209,
+      "single_row_latency_trials": 12
+    }
+  ]
+}

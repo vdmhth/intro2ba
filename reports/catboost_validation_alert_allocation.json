@@ -1,0 +1,105 @@
+{
+  "validation_frauds": 556,
+  "target_total_alerts": 985,
+  "train_end": 281,
+  "val_end": 335,
+  "results": [
+    {
+      "name": "shared_threshold",
+      "requested_alerts_by_type": null,
+      "alerts": 985,
+      "frauds_detected": 212,
+      "by_type": {
+        "CASH_OUT": {
+          "alerts": 122,
+          "frauds_detected": 120
+        },
+        "TRANSFER": {
+          "alerts": 863,
+          "frauds_detected": 92
+        }
+      },
+      "fraud_amount_missed_fraction": 0.24150602844369506
+    },
+    {
+      "name": "split_thresholds",
+      "requested_alerts_by_type": {
+        "CASH_OUT": 200,
+        "TRANSFER": 785
+      },
+      "alerts": 768,
+      "frauds_detected": 211,
+      "by_type": {
+        "CASH_OUT": {
+          "alerts": 200,
+          "frauds_detected": 140
+        },
+        "TRANSFER": {
+          "alerts": 568,
+          "frauds_detected": 71
+        }
+      },
+      "fraud_amount_missed_fraction": 0.31830676537062425
+    },
+    {
+      "name": "split_thresholds",
+      "requested_alerts_by_type": {
+        "CASH_OUT": 300,
+        "TRANSFER": 685
+      },
+      "alerts": 868,
+      "frauds_detected": 215,
+      "by_type": {
+        "CASH_OUT": {
+          "alerts": 300,
+          "frauds_detected": 144
+        },
+        "TRANSFER": {
+          "alerts": 568,
+          "frauds_detected": 71
+        }
+      },
+      "fraud_amount_missed_fraction": 0.3156240612402947
+    },
+    {
+      "name": "split_thresholds",
+      "requested_alerts_by_type": {
+        "CASH_OUT": 400,
+        "TRANSFER": 585
+      },
+      "alerts": 968,
+      "frauds_detected": 218,
+      "by_type": {
+        "CASH_OUT": {
+          "alerts": 400,
+          "frauds_detected": 147
+        },
+        "TRANSFER": {
+          "alerts": 568,
+          "frauds_detected": 71
+        }
+      },
+      "fraud_amount_missed_fraction": 0.31287211400211823
+    },
+    {
+      "name": "split_thresholds",
+      "requested_alerts_by_type": {
+        "CASH_OUT": 500,
+        "TRANSFER": 485
+      },
+      "alerts": 623,
+      "frauds_detected": 214,
+      "by_type": {
+        "CASH_OUT": {
+          "alerts": 500,
+          "frauds_detected": 150
+        },
+        "TRANSFER": {
+          "alerts": 123,
+          "frauds_detected": 64
+        }
+      },
+      "fraud_amount_missed_fraction": 0.3214370093664609
+    }
+  ]
+}

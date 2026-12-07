@@ -1,0 +1,153 @@
+{
+  "train_end": 281,
+  "val_end": 335,
+  "scope": "transfer_cash_out",
+  "false_alert_cost": null,
+  "loss_fraction": 1.0,
+  "results": [
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 8,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.20696352222323428,
+        "precision": 0.007580363249487043,
+        "recall": 0.7176258992805755,
+        "false_alerts": 52237,
+        "missed_frauds": 157
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 8,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.20111549416366742,
+        "precision": 0.031065370688012198,
+        "recall": 0.8794964028776978,
+        "false_alerts": 15252,
+        "missed_frauds": 67
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 14,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.1907022550852655,
+        "precision": 0.06631627763178234,
+        "recall": 0.7715827338129496,
+        "false_alerts": 6040,
+        "missed_frauds": 127
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 14,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.14810258805238524,
+        "precision": 0.01789538085041297,
+        "recall": 0.420863309352518,
+        "false_alerts": 12842,
+        "missed_frauds": 322
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 8,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.1448092563283642,
+        "precision": 0.025156889495225102,
+        "recall": 0.829136690647482,
+        "false_alerts": 17864,
+        "missed_frauds": 95
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "random_forest",
+        "model_params": {
+          "n_estimators": 100,
+          "max_depth": 14,
+          "min_samples_leaf": 10,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.10245759114062677,
+        "precision": 0.05295650980930169,
+        "recall": 0.6942446043165468,
+        "false_alerts": 6903,
+        "missed_frauds": 170
+      }
+    }
+  ]
+}

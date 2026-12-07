@@ -1,0 +1,97 @@
+{
+  "alert_rate": 0.0023603216747021443,
+  "tie_break": "original chronological row order",
+  "raw_features": [
+    "amount_log",
+    "type",
+    "hour_sin",
+    "hour_cos",
+    "dest_prior_count",
+    "dest_recv_24h"
+  ],
+  "candidate_features": [
+    "dest_recv_same_step",
+    "dest_transfer_recv_24h",
+    "amount_log_vs_dest_prior_max"
+  ],
+  "settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 8
+  },
+  "results": [
+    {
+      "model": "baseline",
+      "train_end": 281,
+      "validation_end": 335,
+      "rows": 417316,
+      "frauds": 556,
+      "alerts": 985,
+      "detected": 212,
+      "cash_out_detected": 120,
+      "fraud_amount_missed_fraction": 0.24150602844369506,
+      "average_precision": 0.3651857634224102
+    },
+    {
+      "model": "recipient_profile",
+      "train_end": 281,
+      "validation_end": 335,
+      "rows": 417316,
+      "frauds": 556,
+      "alerts": 985,
+      "detected": 213,
+      "cash_out_detected": 123,
+      "fraud_amount_missed_fraction": 0.23775657961805208,
+      "average_precision": 0.3724049593570324
+    },
+    {
+      "model": "baseline",
+      "train_end": 240,
+      "validation_end": 281,
+      "rows": 274590,
+      "frauds": 474,
+      "alerts": 648,
+      "detected": 237,
+      "cash_out_detected": 113,
+      "fraud_amount_missed_fraction": 0.150402457065796,
+      "average_precision": 0.48616673869797594
+    },
+    {
+      "model": "recipient_profile",
+      "train_end": 240,
+      "validation_end": 281,
+      "rows": 274590,
+      "frauds": 474,
+      "alerts": 648,
+      "detected": 236,
+      "cash_out_detected": 113,
+      "fraud_amount_missed_fraction": 0.15135907091931242,
+      "average_precision": 0.4917668060990274
+    },
+    {
+      "model": "baseline",
+      "train_end": 200,
+      "validation_end": 240,
+      "rows": 352989,
+      "frauds": 465,
+      "alerts": 833,
+      "detected": 199,
+      "cash_out_detected": 100,
+      "fraud_amount_missed_fraction": 0.15161783806104745,
+      "average_precision": 0.35080189210792334
+    },
+    {
+      "model": "recipient_profile",
+      "train_end": 200,
+      "validation_end": 240,
+      "rows": 352989,
+      "frauds": 465,
+      "alerts": 833,
+      "detected": 198,
+      "cash_out_detected": 98,
+      "fraud_amount_missed_fraction": 0.13803444463621056,
+      "average_precision": 0.354264592779321
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "reference_alert_rate": 0.0023603216747021443,
+  "baseline_features": [
+    "amount_log",
+    "type",
+    "hour_sin",
+    "hour_cos",
+    "dest_prior_count",
+    "dest_recv_24h"
+  ],
+  "experimental_features": [
+    "dest_cash_out_6h",
+    "dest_steps_since_cash_out"
+  ],
+  "model_settings": {
+    "iterations": 450,
+    "depth": 6,
+    "learning_rate": 0.045,
+    "l2_leaf_reg": 8
+  },
+  "results": [
+    {
+      "train_end": 281,
+      "validation_end": 335,
+      "model": "baseline",
+      "validation_rows": 417316,
+      "frauds": 556,
+      "budget": 985,
+      "alerts": 985,
+      "frauds_detected": 212,
+      "cash_out_frauds": 278,
+      "cash_out_frauds_detected": 120,
+      "fraud_amount_missed_fraction": 0.24150602844369506,
+      "average_precision": 0.3651857634224102,
+      "threshold": 0.3167128272072052,
+      "cash_out_fraud_by_prior_history": {
+        "with_prior_cash_out": {
+          "frauds": 185,
+          "detected": 84
+        },
+        "without_prior_cash_out": {
+          "frauds": 93,
+          "detected": 36
+        }
+      }
+    },
+    {
+      "train_end": 281,
+      "validation_end": 335,
+      "model": "cash_out_history",
+      "validation_rows": 417316,
+      "frauds": 556,
+      "budget": 985,
+      "alerts": 983,
+      "frauds_detected": 211,
+      "cash_out_frauds": 278,
+      "cash_out_frauds_detected": 121,
+      "fraud_amount_missed_fraction": 0.24365781417387536,
+      "average_precision": 0.3745146678855874,
+      "threshold": 0.34152503966822056
+    },
+    {
+      "train_end": 240,
+      "validation_end": 281,
+      "model": "baseline",
+      "validation_rows": 274590,
+      "frauds": 474,
+      "budget": 648,
+      "alerts": 615,
+      "frauds_detected": 237,
+      "cash_out_frauds": 237,
+      "cash_out_frauds_detected": 113,
+      "fraud_amount_missed_fraction": 0.150402457065796,
+      "average_precision": 0.48616673869797594,
+      "threshold": 0.05854766848279382
+    },
+    {
+      "train_end": 240,
+      "validation_end": 281,
+      "model": "cash_out_history",
+      "validation_rows": 274590,
+      "frauds": 474,
+      "budget": 648,
+      "alerts": 645,
+      "frauds_detected": 240,
+      "cash_out_frauds": 237,
+      "cash_out_frauds_detected": 114,
+      "fraud_amount_missed_fraction": 0.10471329062067658,
+      "average_precision": 0.493747070260289,
+      "threshold": 0.06100558621397872
+    },
+    {
+      "train_end": 200,
+      "validation_end": 240,
+      "model": "baseline",
+      "validation_rows": 352989,
+      "frauds": 465,
+      "budget": 833,
+      "alerts": 832,
+      "frauds_detected": 199,
+      "cash_out_frauds": 234,
+      "cash_out_frauds_detected": 100,
+      "fraud_amount_missed_fraction": 0.15161783806104745,
+      "average_precision": 0.35080189210792334,
+      "threshold": 0.06518475889058437
+    },
+    {
+      "train_end": 200,
+      "validation_end": 240,
+      "model": "cash_out_history",
+      "validation_rows": 352989,
+      "frauds": 465,
+      "budget": 833,
+      "alerts": 667,
+      "frauds_detected": 151,
+      "cash_out_frauds": 234,
+      "cash_out_frauds_detected": 90,
+      "fraud_amount_missed_fraction": 0.2470786020223453,
+      "average_precision": 0.2935897831519437,
+      "threshold": 0.24627969273739025
+    }
+  ]
+}

@@ -2,6 +2,21 @@
 
 Group project for the Business Analytics course. The project develops a classification model that flags potentially fraudulent payment transactions, deploys it as a real-time scoring service with an analyst review interface, and monitors its behaviour after deployment. The project requirements are described in the [course guideline](docs/guideline/Ecommerce_Fraud_Detection_Project_Announcement.pdf).
 
+## Model Handoff
+
+The handoff contains a fitted CatBoost pipeline for `TRANSFER` and `CASH_OUT` transactions. The proposed cutoff was selected on validation with a budget of up to 1,000 alerts and reused for both test and stream.
+
+| Period | Alerts | Frauds detected | Precision | Recall | Fraud amount missed |
+|---|---:|---:|---:|---:|---:|
+| Test, steps 336–399 | 824 | 431 / 712 | 52.3% | 60.5% | 9.9% |
+| Stream, steps 400–743 | 3,321 | 2,243 / 3,752 | 67.5% | 59.8% | 13.9% |
+
+- **Evaluation** — review the proposed cutoff and feature set in the [model metadata](models/model.json). The [modeling workflow](docs/modeling_workflow.md) documents how to run the comparisons and call the shared training function.
+- **Scoring** — load [`model.joblib`](models/model.joblib) with `joblib.load`. Build features from the chronological transaction history, pass the engineered columns listed in [`model.json`](models/model.json), and flag in-scope scores at or above its cutoff. See the [CatBoost handoff](docs/modeling_workflow.md#catboost-handoff) for the scoring contract.
+- **Verification** — install the dependencies from the setup section and run `python -m unittest discover -s tests -v` from the repository root.
+
+The fitted model uses six context fields generated conditionally on simulated fraud labels. The [model report](docs/report/features_and_model.md) includes comparisons that use only fields derived from the source transactions.
+
 ## Repository structure
 
 ```

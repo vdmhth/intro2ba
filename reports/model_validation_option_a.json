@@ -1,0 +1,311 @@
+{
+  "train_end": 281,
+  "val_end": 335,
+  "scope": "transfer_cash_out",
+  "false_alert_cost": null,
+  "loss_fraction": 1.0,
+  "results": [
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.4192192851400734,
+        "precision": 0.0230251183108846,
+        "recall": 0.9100719424460432,
+        "false_alerts": 21470,
+        "missed_frauds": 50
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 15,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.4131743116796682,
+        "precision": 0.020614405926641703,
+        "recall": 0.920863309352518,
+        "false_alerts": 24325,
+        "missed_frauds": 44
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.33754047484004,
+        "precision": 0.020795741609527248,
+        "recall": 0.829136690647482,
+        "false_alerts": 21707,
+        "missed_frauds": 95
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 15,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.3292066057951716,
+        "precision": 0.018909179252540795,
+        "recall": 0.8399280575539568,
+        "false_alerts": 24230,
+        "missed_frauds": 89
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 31,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.3187371959526372,
+        "precision": 0.006881564650488953,
+        "recall": 0.7176258992805755,
+        "false_alerts": 57582,
+        "missed_frauds": 157
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "lightgbm",
+        "model_params": {
+          "n_estimators": 150,
+          "learning_rate": 0.05,
+          "num_leaves": 15,
+          "n_jobs": 4
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.30181012409303215,
+        "precision": 0.006422567137864811,
+        "recall": 0.7338129496402878,
+        "false_alerts": 63118,
+        "missed_frauds": 148
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "logistic",
+        "model_params": {
+          "C": 0.1
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.2265973406738957,
+        "precision": 0.010055843314988669,
+        "recall": 0.8938848920863309,
+        "false_alerts": 48927,
+        "missed_frauds": 59
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "model": "logistic",
+        "model_params": {
+          "C": 1.0
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.22654809112381696,
+        "precision": 0.010056453734242528,
+        "recall": 0.8938848920863309,
+        "false_alerts": 48924,
+        "missed_frauds": 59
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "logistic",
+        "model_params": {
+          "C": 0.1
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.16265084782836592,
+        "precision": 0.005093126563053135,
+        "recall": 0.802158273381295,
+        "false_alerts": 87123,
+        "missed_frauds": 110
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "model": "logistic",
+        "model_params": {
+          "C": 1.0
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.16265059233367737,
+        "precision": 0.0050930684024209204,
+        "recall": 0.802158273381295,
+        "false_alerts": 87124,
+        "missed_frauds": 110
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "logistic",
+        "model_params": {
+          "C": 0.1
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.021632885155905487,
+        "precision": 0.003898156967096413,
+        "recall": 0.7140287769784173,
+        "false_alerts": 101446,
+        "missed_frauds": 159
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_no_history",
+        "model": "logistic",
+        "model_params": {
+          "C": 1.0
+        },
+        "imbalance": "weight",
+        "sampling_strategy": 0.1,
+        "threshold": 0.5
+      },
+      "validation": {
+        "rows": 417316,
+        "frauds": 556,
+        "average_precision": 0.02163264701501448,
+        "precision": 0.003898156967096413,
+        "recall": 0.7140287769784173,
+        "false_alerts": 101446,
+        "missed_frauds": 159
+      }
+    }
+  ],
+  "permutation_importance": {
+    "config": {
+      "feature_set": "full",
+      "model": "lightgbm",
+      "model_params": {
+        "n_estimators": 150,
+        "learning_rate": 0.05,
+        "num_leaves": 31,
+        "n_jobs": 4
+      },
+      "imbalance": "weight",
+      "sampling_strategy": 0.1,
+      "threshold": 0.5
+    },
+    "rows": 40000,
+    "average_precision_drop": {
+      "amount_log": 0.27167745160160645,
+      "type": 0.24365834279986065,
+      "hour_sin": 0.09645365632314735,
+      "hour_cos": 0.13591027664543387,
+      "dest_prior_count": 0.08849762009381316,
+      "is_new_dest": 0.0,
+      "dest_steps_since_last": -0.020896820699504548,
+      "dest_recv_24h": 0.022881595524390185,
+      "user_agent": 0.05034032291209967,
+      "orig_account_age": 0.02523317127613763,
+      "dest_account_age": 0.10621045997259786,
+      "address_mismatch": 0.010544248264637401,
+      "failed_attempts": 0.006718467639234597,
+      "distance_to_billing": 0.034834391309048106
+    }
+  }
+}

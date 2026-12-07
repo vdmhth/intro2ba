@@ -1,0 +1,480 @@
+{
+  "reference": "reports/model_validation_option_a_retune.json",
+  "train_end": 281,
+  "val_end": 335,
+  "scope": "transfer_cash_out",
+  "validation_rows": 417316,
+  "validation_frauds": 556,
+  "validation_fraud_amount": 758612396.72,
+  "alert_budgets": [
+    500,
+    1000,
+    2000
+  ],
+  "results": [
+    {
+      "config": {
+        "feature_set": "full",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing"
+        ],
+        "model": "lightgbm",
+        "imbalance": "none",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.4814057766457684,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.4261719067976098,
+          "alerts": 491,
+          "frauds_detected": 245,
+          "precision": 0.4989816700610998,
+          "recall": 0.44064748201438847,
+          "missed_fraud_amount": 168477411.16999996,
+          "missed_fraud_amount_fraction": 0.22208628793629392
+        },
+        "1000": {
+          "threshold": 0.22054173485715034,
+          "alerts": 982,
+          "frauds_detected": 306,
+          "precision": 0.31160896130346233,
+          "recall": 0.5503597122302158,
+          "missed_fraud_amount": 113660084.0400002,
+          "missed_fraud_amount_fraction": 0.1498262940751172
+        },
+        "2000": {
+          "threshold": 0.07471982552551089,
+          "alerts": 1986,
+          "frauds_detected": 381,
+          "precision": 0.19184290030211482,
+          "recall": 0.685251798561151,
+          "missed_fraud_amount": 72245398.05000043,
+          "missed_fraud_amount_fraction": 0.09523361121221677
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing"
+        ],
+        "model": "lightgbm",
+        "imbalance": "weight",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.39912427889544616,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.9920673439326687,
+          "alerts": 493,
+          "frauds_detected": 207,
+          "precision": 0.4198782961460446,
+          "recall": 0.3723021582733813,
+          "missed_fraud_amount": 188340268.3900001,
+          "missed_fraud_amount_fraction": 0.2482694314043955
+        },
+        "1000": {
+          "threshold": 0.9828223387257555,
+          "alerts": 1000,
+          "frauds_detected": 285,
+          "precision": 0.285,
+          "recall": 0.512589928057554,
+          "missed_fraud_amount": 116336420.34000063,
+          "missed_fraud_amount_fraction": 0.15335423049109467
+        },
+        "2000": {
+          "threshold": 0.9536875636433025,
+          "alerts": 1972,
+          "frauds_detected": 368,
+          "precision": 0.18661257606490872,
+          "recall": 0.6618705035971223,
+          "missed_fraud_amount": 60768480.88000047,
+          "missed_fraud_amount_fraction": 0.08010478228769284
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full_amount_history",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing",
+          "dest_amount_24h",
+          "amount_log_vs_dest_prior_mean"
+        ],
+        "model": "lightgbm",
+        "imbalance": "none",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.47694627216812324,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.4223635975053009,
+          "alerts": 499,
+          "frauds_detected": 247,
+          "precision": 0.49498997995991983,
+          "recall": 0.4442446043165468,
+          "missed_fraud_amount": 159392160.20999992,
+          "missed_fraud_amount_fraction": 0.2101101443888357
+        },
+        "1000": {
+          "threshold": 0.2182060619260935,
+          "alerts": 998,
+          "frauds_detected": 305,
+          "precision": 0.30561122244488975,
+          "recall": 0.5485611510791367,
+          "missed_fraud_amount": 114470106.23000026,
+          "missed_fraud_amount_fraction": 0.15089406227071
+        },
+        "2000": {
+          "threshold": 0.07294563277869542,
+          "alerts": 1990,
+          "frauds_detected": 379,
+          "precision": 0.19045226130653267,
+          "recall": 0.6816546762589928,
+          "missed_fraud_amount": 73579405.31000042,
+          "missed_fraud_amount_fraction": 0.09699209455070137
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "full_amount_history",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "user_agent",
+          "orig_account_age",
+          "dest_account_age",
+          "address_mismatch",
+          "failed_attempts",
+          "distance_to_billing",
+          "dest_amount_24h",
+          "amount_log_vs_dest_prior_mean"
+        ],
+        "model": "lightgbm",
+        "imbalance": "weight",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.41568306625915247,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.9911105413856238,
+          "alerts": 493,
+          "frauds_detected": 213,
+          "precision": 0.43204868154158216,
+          "recall": 0.3830935251798561,
+          "missed_fraud_amount": 190048545.99000013,
+          "missed_fraud_amount_fraction": 0.2505212764933844
+        },
+        "1000": {
+          "threshold": 0.982041226595398,
+          "alerts": 993,
+          "frauds_detected": 290,
+          "precision": 0.29204431017119836,
+          "recall": 0.5215827338129496,
+          "missed_fraud_amount": 109315984.29000032,
+          "missed_fraud_amount_fraction": 0.14409991816986917
+        },
+        "2000": {
+          "threshold": 0.9531861147539241,
+          "alerts": 1973,
+          "frauds_detected": 370,
+          "precision": 0.1875316776482514,
+          "recall": 0.6654676258992805,
+          "missed_fraud_amount": 63679593.55000031,
+          "missed_fraud_amount_fraction": 0.08394220002906717
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h"
+        ],
+        "model": "lightgbm",
+        "imbalance": "none",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.3447595865714631,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.5964603160924294,
+          "alerts": 221,
+          "frauds_detected": 163,
+          "precision": 0.7375565610859729,
+          "recall": 0.2931654676258993,
+          "missed_fraud_amount": 278086128.25,
+          "missed_fraud_amount_fraction": 0.36657208536580266
+        },
+        "1000": {
+          "threshold": 0.3252419460437881,
+          "alerts": 997,
+          "frauds_detected": 207,
+          "precision": 0.20762286860581744,
+          "recall": 0.3723021582733813,
+          "missed_fraud_amount": 190024089.14999986,
+          "missed_fraud_amount_fraction": 0.25048903757914304
+        },
+        "2000": {
+          "threshold": 0.08991679197013626,
+          "alerts": 1972,
+          "frauds_detected": 276,
+          "precision": 0.13995943204868155,
+          "recall": 0.49640287769784175,
+          "missed_fraud_amount": 116440547.63000035,
+          "missed_fraud_amount_fraction": 0.15349149069202195
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h"
+        ],
+        "model": "lightgbm",
+        "imbalance": "weight",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.2909422311070523,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.9941271099351141,
+          "alerts": 257,
+          "frauds_detected": 165,
+          "precision": 0.642023346303502,
+          "recall": 0.29676258992805754,
+          "missed_fraud_amount": 232440079.39999998,
+          "missed_fraud_amount_fraction": 0.3064016359408274
+        },
+        "1000": {
+          "threshold": 0.9941271099351141,
+          "alerts": 257,
+          "frauds_detected": 165,
+          "precision": 0.642023346303502,
+          "recall": 0.29676258992805754,
+          "missed_fraud_amount": 232440079.39999998,
+          "missed_fraud_amount_fraction": 0.3064016359408274
+        },
+        "2000": {
+          "threshold": 0.9727688111472225,
+          "alerts": 1980,
+          "frauds_detected": 266,
+          "precision": 0.13434343434343435,
+          "recall": 0.4784172661870504,
+          "missed_fraud_amount": 120629696.08000028,
+          "missed_fraud_amount_fraction": 0.1590136103780599
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_amount_history",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "dest_amount_24h",
+          "amount_log_vs_dest_prior_mean"
+        ],
+        "model": "lightgbm",
+        "imbalance": "none",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.3429295168717035,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.5724121791384094,
+          "alerts": 209,
+          "frauds_detected": 161,
+          "precision": 0.7703349282296651,
+          "recall": 0.289568345323741,
+          "missed_fraud_amount": 299519786.15,
+          "missed_fraud_amount_fraction": 0.3948258523654883
+        },
+        "1000": {
+          "threshold": 0.32483328090945246,
+          "alerts": 997,
+          "frauds_detected": 209,
+          "precision": 0.20962888665997995,
+          "recall": 0.37589928057553956,
+          "missed_fraud_amount": 185289761.19000006,
+          "missed_fraud_amount_fraction": 0.2442482643193472
+        },
+        "2000": {
+          "threshold": 0.08413187049448292,
+          "alerts": 2000,
+          "frauds_detected": 275,
+          "precision": 0.1375,
+          "recall": 0.49460431654676257,
+          "missed_fraud_amount": 117318338.67000055,
+          "missed_fraud_amount_fraction": 0.15464859153007243
+        }
+      }
+    },
+    {
+      "config": {
+        "feature_set": "base_amount_history",
+        "features": [
+          "amount_log",
+          "type",
+          "hour_sin",
+          "hour_cos",
+          "dest_prior_count",
+          "dest_recv_24h",
+          "dest_amount_24h",
+          "amount_log_vs_dest_prior_mean"
+        ],
+        "model": "lightgbm",
+        "imbalance": "weight",
+        "model_params": {
+          "n_estimators": 450,
+          "learning_rate": 0.035,
+          "num_leaves": 31,
+          "min_child_samples": 150,
+          "reg_lambda": 8.0,
+          "max_delta_step": 1.5,
+          "n_jobs": 4
+        }
+      },
+      "average_precision": 0.29170128599103246,
+      "by_alert_budget": {
+        "500": {
+          "threshold": 0.9930628474123092,
+          "alerts": 257,
+          "frauds_detected": 164,
+          "precision": 0.6381322957198443,
+          "recall": 0.2949640287769784,
+          "missed_fraud_amount": 235956448.49000007,
+          "missed_fraud_amount_fraction": 0.3110369004121223
+        },
+        "1000": {
+          "threshold": 0.9927495334680787,
+          "alerts": 573,
+          "frauds_detected": 170,
+          "precision": 0.29668411867364747,
+          "recall": 0.3057553956834532,
+          "missed_fraud_amount": 219547538.36000013,
+          "missed_fraud_amount_fraction": 0.2894067369703609
+        },
+        "2000": {
+          "threshold": 0.9751279385808681,
+          "alerts": 1836,
+          "frauds_detected": 246,
+          "precision": 0.13398692810457516,
+          "recall": 0.44244604316546765,
+          "missed_fraud_amount": 131209883.27000046,
+          "missed_fraud_amount_fraction": 0.17296037322526034
+        }
+      }
+    }
+  ]
+}
