@@ -30,12 +30,6 @@ The evaluation dashboard provides an interactive overview of model performance, 
 
 ### Run the Evaluation Dashboard
 
-Install the project dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
 Run the dashboard from the repository root:
 
 ```bash
@@ -52,8 +46,6 @@ A static evaluation report is available at:
 `reports/evaluation/Fraud Detection Evaluation.pdf`
 
 **Note:** The dashboard presents validation results. These results should not be interpreted as final production performance.
-
-
 ## Repository structure
 
 ```
