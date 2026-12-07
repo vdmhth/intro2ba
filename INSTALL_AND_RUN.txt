@@ -1,0 +1,9 @@
+1) Extract ZIP at the root of the intro2ba repository.
+2) Copy/merge the package files into the matching repository paths.
+3) Install matplotlib if you want charts: pip install matplotlib
+4) Run from repository root:
+   PYTHONPATH=src python scripts/run_evaluation_report.py --holdout reports/tabular_holdout_catboost.json --benchmark reports/tabular_benchmark_catboost.json --option-a reports/model_validation_option_a.json --thresholds reports/model_validation_option_a_thresholds.json --out reports/evaluation
+5) Run tests:
+   PYTHONPATH=src python -m unittest discover -s tests -p "test_evaluation_metrics.py" -v
+
+This is an additive patch. It does not overwrite Modeling artifacts or retrain models.
