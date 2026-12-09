@@ -1,0 +1,9 @@
+# Scoring API (Python 3.12). Versions tested locally with the CatBoost handoff model.
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+catboost==1.2.10
+joblib==1.6.0

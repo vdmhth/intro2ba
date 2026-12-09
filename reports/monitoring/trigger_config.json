@@ -1,0 +1,32 @@
+{
+  "window_steps": 24,
+  "rolling_windows": 3,
+  "persistence_windows": 2,
+  "performance": {
+    "min_frauds_in_rolling_window": 30,
+    "recall_warning": 0.58,
+    "recall_retrain": 0.5,
+    "precision_warning": 0.3,
+    "precision_threshold_review": 0.2,
+    "missed_amount_share_warning": 0.15,
+    "missed_amount_share_retrain": 0.25
+  },
+  "data_drift": {
+    "psi_moderate": 0.1,
+    "psi_significant": 0.25,
+    "min_drifted_features": 2,
+    "retrain_after_windows": 3,
+    "min_rows": 500,
+    "excluded_features": [
+      "hour_sin",
+      "hour_cos",
+      "dest_recv_24h"
+    ]
+  },
+  "prediction_drift": {
+    "score_psi_warning": 0.25
+  },
+  "capacity": {
+    "daily_alert_capacity": 660
+  }
+}

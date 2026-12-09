@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+data
+notebooks
+docs
+reports/evaluation
+reports/figures
+reports/final
+build
+**/__pycache__
+**/*.pyc

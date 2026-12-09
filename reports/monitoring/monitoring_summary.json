@@ -1,0 +1,225 @@
+{
+  "trigger_config": "trigger_config.json",
+  "scenarios": {
+    "natural": {
+      "log": "replay_natural.parquet",
+      "transactions": 606500,
+      "scored": 255266,
+      "phases": [
+        {
+          "phase": "normal",
+          "first_step": 400,
+          "last_step": 519,
+          "scored": 137272,
+          "frauds": 1308,
+          "alerts": 1342,
+          "frauds_detected": 815,
+          "precision": 0.6073,
+          "recall": 0.6231,
+          "missed_amount_share": 0.1274,
+          "average_precision": 0.6431
+        },
+        {
+          "phase": "data_drift",
+          "first_step": 520,
+          "last_step": 639,
+          "scored": 81606,
+          "frauds": 1286,
+          "alerts": 1151,
+          "frauds_detected": 758,
+          "precision": 0.6586,
+          "recall": 0.5894,
+          "missed_amount_share": 0.177,
+          "average_precision": 0.6534
+        },
+        {
+          "phase": "concept_drift",
+          "first_step": 640,
+          "last_step": 743,
+          "scored": 36388,
+          "frauds": 1158,
+          "alerts": 828,
+          "frauds_detected": 670,
+          "precision": 0.8092,
+          "recall": 0.5786,
+          "missed_amount_share": 0.1205,
+          "average_precision": 0.7676
+        }
+      ],
+      "triggers": {
+        "windows": 15,
+        "status_counts": {
+          "ok": 9,
+          "warning": 6
+        },
+        "first_warning": {
+          "window": 6,
+          "first_step": 544,
+          "phase": "data_drift",
+          "reasons": "warnings: missed_amount_warning"
+        },
+        "first_threshold_review": null,
+        "first_retrain": null,
+        "max_psi": 0.2330449786712878
+      },
+      "latency": {
+        "batches": 304,
+        "median_rows_per_batch": 2000.0,
+        "server_ms_per_batch_p50": 61.176,
+        "server_ms_per_batch_p95": 155.11149999999992,
+        "server_ms_per_transaction": 0.03620000329760924
+      },
+      "evidently_reports": []
+    },
+    "drift": {
+      "log": "replay_drift.parquet",
+      "transactions": 606500,
+      "scored": 255266,
+      "phases": [
+        {
+          "phase": "normal",
+          "first_step": 400,
+          "last_step": 519,
+          "scored": 137272,
+          "frauds": 1308,
+          "alerts": 1342,
+          "frauds_detected": 815,
+          "precision": 0.6073,
+          "recall": 0.6231,
+          "missed_amount_share": 0.1274,
+          "average_precision": 0.6431
+        },
+        {
+          "phase": "data_drift",
+          "first_step": 520,
+          "last_step": 639,
+          "scored": 81606,
+          "frauds": 1286,
+          "alerts": 1528,
+          "frauds_detected": 756,
+          "precision": 0.4948,
+          "recall": 0.5879,
+          "missed_amount_share": 0.1453,
+          "average_precision": 0.5355
+        },
+        {
+          "phase": "concept_drift",
+          "first_step": 640,
+          "last_step": 743,
+          "scored": 36388,
+          "frauds": 1158,
+          "alerts": 601,
+          "frauds_detected": 433,
+          "precision": 0.7205,
+          "recall": 0.3739,
+          "missed_amount_share": 0.3023,
+          "average_precision": 0.5538
+        }
+      ],
+      "triggers": {
+        "windows": 15,
+        "status_counts": {
+          "retrain": 6,
+          "ok": 5,
+          "warning": 4
+        },
+        "first_warning": {
+          "window": 5,
+          "first_step": 520,
+          "phase": "data_drift",
+          "reasons": "warnings: data_drift, feature_drift_warning, prediction_drift"
+        },
+        "first_threshold_review": null,
+        "first_retrain": {
+          "window": 7,
+          "first_step": 568,
+          "phase": "data_drift",
+          "reasons": "dataset drift for 3 windows (orig_account_age,dest_account_age); warnings: missed_amount_warning, data_drift, feature_drift_warning, prediction_drift"
+        },
+        "max_psi": 0.4799944668774785
+      },
+      "latency": {
+        "batches": 304,
+        "median_rows_per_batch": 2000.0,
+        "server_ms_per_batch_p50": 61.653999999999996,
+        "server_ms_per_batch_p95": 155.01295,
+        "server_ms_per_transaction": 0.03700535037098104
+      },
+      "evidently_reports": [
+        "evidently/drift_normal.html",
+        "evidently/drift_data_drift.html",
+        "evidently/drift_concept_drift.html"
+      ]
+    },
+    "control": {
+      "log": "replay_control.parquet",
+      "transactions": 606500,
+      "scored": 255266,
+      "phases": [
+        {
+          "phase": "normal",
+          "first_step": 400,
+          "last_step": 519,
+          "scored": 137272,
+          "frauds": 1308,
+          "alerts": 1342,
+          "frauds_detected": 815,
+          "precision": 0.6073,
+          "recall": 0.6231,
+          "missed_amount_share": 0.1274,
+          "average_precision": 0.6431
+        },
+        {
+          "phase": "data_drift",
+          "first_step": 520,
+          "last_step": 639,
+          "scored": 81606,
+          "frauds": 1286,
+          "alerts": 1116,
+          "frauds_detected": 735,
+          "precision": 0.6586,
+          "recall": 0.5715,
+          "missed_amount_share": 0.1808,
+          "average_precision": 0.6432
+        },
+        {
+          "phase": "concept_drift",
+          "first_step": 640,
+          "last_step": 743,
+          "scored": 36388,
+          "frauds": 1158,
+          "alerts": 836,
+          "frauds_detected": 687,
+          "precision": 0.8218,
+          "recall": 0.5933,
+          "missed_amount_share": 0.1019,
+          "average_precision": 0.7766
+        }
+      ],
+      "triggers": {
+        "windows": 15,
+        "status_counts": {
+          "ok": 10,
+          "warning": 5
+        },
+        "first_warning": {
+          "window": 5,
+          "first_step": 520,
+          "phase": "data_drift",
+          "reasons": "warnings: recall_warning, missed_amount_warning"
+        },
+        "first_threshold_review": null,
+        "first_retrain": null,
+        "max_psi": 0.2330449786712878
+      },
+      "latency": {
+        "batches": 304,
+        "median_rows_per_batch": 2000.0,
+        "server_ms_per_batch_p50": 60.175,
+        "server_ms_per_batch_p95": 152.02794999999995,
+        "server_ms_per_transaction": 0.0356547419620775
+      },
+      "evidently_reports": []
+    }
+  }
+}

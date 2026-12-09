@@ -17,12 +17,32 @@ The handoff contains a fitted CatBoost pipeline for `TRANSFER` and `CASH_OUT` tr
 
 The fitted model uses six context fields generated conditionally on simulated fraud labels. The [model report](docs/report/features_and_model.md) includes comparisons that use only fields derived from the source transactions.
 
+## Deployment and Monitoring
+
+The model is served by a FastAPI service that computes recipient-history features online, and a Streamlit dashboard provides the analyst review queue, live scoring and monitoring pages. The [deployment and monitoring report](docs/report/deployment_and_monitoring.md) describes the results and the [deployment runbook](docs/deployment.md) lists every command.
+
+| Check | Result |
+|---|---|
+| Golden set: API scores against offline scores | Maximum difference 0.0 on 1,000 engineered rows and on 30,910 raw transactions |
+| Full stream replay through the API, steps 400–743 | 3,321 alerts and 2,243 frauds detected, identical to the handoff |
+| Retraining triggers on the drift scenario | Data drift at step 568 (label-free), concept drift at step 688 (rolling recall 38%) |
+
+```bash
+python -m scripts.build_serving_artifacts --data data/interim/full_data.parquet.gzip
+uvicorn app.api.main:app --port 8000
+python -m scripts.check_golden_set
+python -m scripts.make_drift_stream
+python -m scripts.replay_stream --stream data/stream/stream_drift.parquet --reset
+python -m scripts.run_monitoring --logs data/stream/replay_natural.parquet data/stream/replay_drift.parquet data/stream/replay_control.parquet
+streamlit run app/dashboard/app.py
+```
+
 ## Repository structure
 
 ```
 intro2ba/
 ├── app/
-│   ├── api/                                            # FastAPI scoring service
+│   ├── api/                                            # FastAPI scoring service with online history features
 │   └── dashboard/                                      # Streamlit review queue for fraud analysts
 ├── data/                                               # not versioned
 │   ├── interim/                                        # synthetic fields, merged data and cleaned data
@@ -34,6 +54,7 @@ intro2ba/
 │   │   └── Ecommerce_Fraud_Detection_Project_Announcement.pdf   # course guideline
 │   ├── report/                                         # report sections prepared by each member
 │   ├── data_dictionary.md                              # description of the original and synthetic columns
+│   ├── deployment.md                                   # runbook for the API, dashboard, replay and monitoring
 │   └── feature_spec_da.md                              # features proposed from the exploratory analysis
 ├── models/                                             # trained model, decision thresholds and baseline metrics
 ├── notebooks/
@@ -73,8 +94,9 @@ intro2ba/
 │   │           ├── recipient_velocity.png              # fraud rate by recipient velocity and recency
 │   │           └── user_agent_by_label.png             # user-agent shares and fraud rate
 │   ├── final/                                          # final report (PDF) and presentation slides (PPTX)
-│   └── monitoring/                                     # Evidently monitoring reports
-├── scripts/                                            # command-line scripts, e.g. data generation and stream replay
+│   └── monitoring/                                     # daily and phase metrics, trigger log, PSI figures, Evidently reports
+├── deploy/                                             # dashboard Dockerfile
+├── scripts/                                            # serving artifacts, drift streams, replay, golden-set check, monitoring
 ├── src/
 │   └── fraud/
 │       ├── data/                                       # data generation, cleaning and splitting
@@ -83,8 +105,12 @@ intro2ba/
 │       ├── models/                                     # shared training function
 │       └── monitoring/                                 # drift detection and retraining triggers
 ├── tests/                                              # API consistency test on a reference set and unit tests
+│   └── golden/                                         # golden set of engineered rows and raw stream transactions
+├── .dockerignore                                       # files excluded from the Docker build context
 ├── .gitignore                                          # files excluded from version control
+├── Dockerfile                                          # scoring API image (Hugging Face Spaces, Render)
 ├── README.md                                           # project overview and repository structure
+├── render.yaml                                         # Render blueprint for the API and dashboard
 └── requirements.txt                                    # Python dependencies
 ```
 

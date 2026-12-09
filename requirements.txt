@@ -16,4 +16,14 @@ imbalanced-learn==0.14.0
 lightgbm==4.6.0
 joblib==1.6.0
 
-# MLOps: fastapi, uvicorn, streamlit, evidently
+# MLOps: scoring API, review dashboard and monitoring
+# (app/api/requirements.txt and app/dashboard/requirements.txt hold the slimmer deployment sets)
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+httpx==0.29.0
+requests==2.34.2
+streamlit==1.68.0
+# Evidently 0.7 requires plotly<6
+evidently==0.7.23
+plotly==5.24.1
