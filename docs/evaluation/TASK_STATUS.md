@@ -1,32 +1,39 @@
 # Evaluation task status — Dương
 
-Status below is based only on files and artifacts visible on the repository
-branches reviewed on 2026-12-08. “Partial” means evidence exists but the
-deliverable in the plan is not fully satisfied.
+This status reflects the evaluation artifacts currently available on
+`feature/evaluation`.
 
 | Plan task | Status | Evidence / remaining gap |
 |---|---|---|
-| Ma trận chi phí | Partial | `metrics.py` exposes FP review cost and FN loss fraction. No team-approved values for either assumption; no defensible total monetary cost yet. |
-| `metrics.py` | Implemented baseline | Precision, Recall, F1, specificity, alert rate, missed-fraud amount/share, AP and ROC-AUC are available. Cost is only computed with explicit assumptions. |
-| Baseline bằng luật | Not run | `isFlaggedFraud` is documented as a naive baseline (16 flags in full data), but no validation metrics are committed. The follow-up runner in this patch computes it plus a transparent amount heuristic; run it against the local full timeline. |
-| Lưới mất cân bằng (nháp) | Partial | Shared trainer supports none/weight/undersample/SMOTE. Existing retune report compares all four for LightGBM Full, not a complete grid across all models and feature sets. |
-| So sánh model | Implemented on Validation | Five model families have Base/Full benchmark artifacts. Consolidated table is in `reports/evaluation/model_comparison.csv`. |
-| Chốt config | Implemented handoff | CatBoost Full config and input columns are recorded in `models/model.json`; the model artifact is present on the modeling/evaluation branch. |
-| Threshold + calibrate | Partial | Validation alert-budget thresholds exist at 500/1,000/2,000. No approved two-threshold block/review policy or probability calibration evidence. |
-| Đánh giá trên test | Existing result; do not rerun | CatBoost Full Test metrics are in `models/model.json` and `reports/tabular_holdout_catboost.json`. Preserve the one-time holdout principle. |
-| Phân tích lỗi | Partial | Validation missed fraud counts by TRANSFER/CASH_OUT and aggregate missed amount are available. No amount-by-type breakdown or row-level missed cases in committed aggregates. |
-| Gói bàn giao MLOps | Partial | `models/model.json`, `models/model.joblib`, evaluation metrics and workflow docs exist. Golden set and approved drift/performance trigger thresholds are not evidenced. |
-| Viết phần report | Partial / draft | Existing evaluation report plus comparison, error-analysis and threshold notes. Needs team approval for cost assumptions, KPI and risk policy. |
+| Cost matrix | Partial | Evaluation metrics support false-positive review cost and missed-fraud loss fraction. Business-approved cost assumptions are still unavailable, so no monetary total is claimed. |
+| Evaluation metrics | Implemented | Precision, Recall, F1, specificity, alert rate, missed-fraud amount/share, Average Precision and ROC-AUC are supported. |
+| Rule-based baseline | Run on Validation | `rule_baselines_validation.csv` contains `isFlaggedFraud`, amount-cutoff and combined-rule results. The amount cutoff detects 230/556 fraud cases (41.37% recall), but generates 44,722 alerts with approximately 0.51% precision. `isFlaggedFraud` produces no alerts on this validation split. |
+| Class-imbalance experiment | Partial | Four LightGBM Full strategies were evaluated on the same Validation split: none, class weight, undersampling and SMOTE. Class weight achieved the highest AP (0.4333). This is not a complete grid across all model families and feature sets. |
+| Model comparison | Implemented on Validation | Five model families have Base/Full benchmark artifacts. Consolidated results are in `reports/evaluation/model_comparison.csv` and `all_model_benchmarks.csv`. |
+| Model configuration handoff | Implemented | CatBoost Full configuration and input columns are recorded in `models/model.json`; model artifacts are included in the branch. |
+| Threshold analysis | Partial | Validation alert-budget thresholds are available. A business-approved two-tier block/review policy and probability calibration evidence are not available. |
+| Test evaluation | Existing result; do not rerun | CatBoost Full Test metrics are recorded in the existing holdout artifacts. Preserve the one-time holdout principle. |
+| Error analysis | Partially implemented | Validation errors are summarized by transaction type and amount band. CASH_OUT has 134 missed fraud cases and TRANSFER has 94. Row-level case investigation and amount-by-type cross-analysis remain unavailable in the committed aggregates. |
+| MLOps handoff | Partial | Evaluation artifacts and model metadata are available. Deployment integration, golden-set ownership and approved monitoring triggers require coordination with the MLOps workstream. |
+| Evaluation report | Draft available | Markdown report, PDF, CSV outputs and dashboard are available. Cost assumptions, KPI targets and operational risk policy still require group approval. |
 
-## Branch coverage
+## Key experiment findings
 
-- `feature/eda` and `feature/synthetic-data` are behind `main` and have no
-  commits unique to those branches in the current comparison; their work is
-  already represented in `main`.
-- `feature/modeling-handoff` is one commit ahead of `main` and contains the
-  modeling implementation and model artifacts.
-- `feature/evaluation` is five commits ahead of `main` and contains the
-  modeling handoff plus the Evaluation package and reports.
+- The LightGBM Full imbalance experiment evaluated four strategies.
+- Class weighting achieved the highest Average Precision among those four runs:
+  0.4333, compared with 0.2336 (none), 0.3070 (undersampling), and 0.3585 (SMOTE).
+- The amount-cutoff rule baseline achieved 41.37% recall but generated 44,722 alerts
+  at approximately 0.51% precision. This is a reference baseline, not an operational recommendation.
+- The `isFlaggedFraud` rule generated zero alerts on the current Validation split.
+- Error analysis identified 134 missed CASH_OUT fraud cases and 94 missed TRANSFER
+  fraud cases.
 
-The large transaction datasets are not versioned in Git, so data-dependent
-baseline execution and row-level error analysis require the local dataset.
+## Important interpretation constraints
+
+- The imbalance experiment covers LightGBM Full only; do not describe it as a
+  complete multi-model imbalance benchmark.
+- Full-feature results have a target-leakage / shortcut-learning risk because
+  generated contextual fields were conditionally created using fraud labels.
+- Proposed KPIs are discussion targets, not approved business SLAs.
+- Test results must not be used for further model or threshold tuning.
+- Do not claim monetary cost without approved business assumptions.
