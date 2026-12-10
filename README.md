@@ -17,6 +17,35 @@ The handoff contains a fitted CatBoost pipeline for `TRANSFER` and `CASH_OUT` tr
 
 The fitted model uses six context fields generated conditionally on simulated fraud labels. The [model report](docs/report/features_and_model.md) includes comparisons that use only fields derived from the source transactions.
 
+## Evaluation Dashboard
+
+The evaluation dashboard provides an interactive overview of model performance, feature engineering impact, and rule-based baseline comparisons.
+
+### Evaluation Components
+
+- **Model Comparison** — compares CatBoost, LightGBM, XGBoost, TabM and TabICL using Average Precision, Precision, Recall and Missed Fraud Amount Share.
+- **Feature Engineering Impact** — evaluates the performance improvement from Base to Full feature sets across the selected models.
+- **Rule-Based Baselines** — compares simple fraud detection rules against the validation dataset.
+- **Operational Trade-off** — presents the relationship between alert volume and fraud detection performance.
+
+### Run the Evaluation Dashboard
+
+Run the dashboard from the repository root:
+
+```bash
+streamlit run scripts/evaluation_dashboard.py
+```
+
+The dashboard reads the following evaluation results:
+
+- `reports/evaluation/model_comparison.csv`
+- `reports/evaluation/rule_baselines_validation.csv`
+
+A static evaluation report is available at:
+
+`reports/evaluation/Fraud Detection Evaluation.pdf`
+
+**Note:** The dashboard presents validation results. These results should not be interpreted as final production performance.
 ## Repository structure
 
 ```

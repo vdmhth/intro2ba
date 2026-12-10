@@ -1,4 +1,4 @@
-import argparse
+﻿import argparse
 from pathlib import Path
 from fraud.evaluation.reporting import (
     flatten_holdout, flatten_benchmark, flatten_option_a, make_report, plot_holdout
@@ -7,7 +7,7 @@ from fraud.evaluation.reporting import (
 def main():
     p = argparse.ArgumentParser(description="Build evaluation outputs from existing report JSONs.")
     p.add_argument("--holdout", required=True)
-    p.add_argument("--benchmark")
+    p.add_argument("--benchmark", nargs="+")
     p.add_argument("--option-a")
     p.add_argument("--thresholds", help="Saved threshold/budget JSON, retained as a source artifact.")
     p.add_argument("--out", default="reports/evaluation")
@@ -15,7 +15,7 @@ def main():
     a = p.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     holdout = flatten_holdout(a.holdout)
-    bench = flatten_benchmark(a.benchmark) if a.benchmark else []
+    bench = [row for path in (a.benchmark or []) for row in flatten_benchmark(path)]
     option = flatten_option_a(a.option_a) if a.option_a else []
     make_report(out, holdout, bench, option)
     if not a.no_plots: plot_holdout(out, holdout)
@@ -26,3 +26,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
