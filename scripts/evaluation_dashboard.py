@@ -408,28 +408,41 @@ st.sidebar.caption(
 # 8. SELECTED CANDIDATE
 # ============================================================
 
-candidate_rows = models[
-    (models["model"].str.lower() == "catboost")
-    & (models["feature_set"] == "full")
+# Acceptance criteria
+KPI_THRESHOLDS = {
+    "average_precision": 0.50,
+    "precision_at_1000_budget": 0.30,
+    "recall_at_1000_budget": 0.58,
+    "alerts_at_1000_budget": 1000,
+    "missed_fraud_amount_share_at_1000_budget": 0.15,
+}
+
+# Select the best Full configuration for each model.
+full_models = models[
+    models["feature_set"] == "full"
+].copy()
+
+full_models = full_models.sort_values(
+    "average_precision",
+    ascending=False
+).drop_duplicates(
+    subset=["model"],
+    keep="first"
+)
+
+# Select CatBoost Full as the candidate.
+candidate_rows = full_models[
+    full_models["model"].str.lower() == "catboost"
 ]
 
 if not candidate_rows.empty:
-
     candidate = candidate_rows.iloc[0]
     candidate_name = "CatBoost Full"
-
 else:
-
-    candidate = models.sort_values(
-        "average_precision",
-        ascending=False
-    ).iloc[0]
-
+    candidate = full_models.iloc[0]
     candidate_name = (
-        f"{candidate['model']} "
-        f"{candidate['feature_set'].title()}"
+        f"{candidate['model']} Full"
     )
-
 
 # ============================================================
 # 9. EXECUTIVE SUMMARY
@@ -488,6 +501,138 @@ st.warning(
     "simulated fraud labels. This creates a target leakage or shortcut "
     "learning risk. Its performance should be treated as experimental, "
     "not as evidence of production readiness."
+)
+
+# ============================================================
+# 9. KPI ACCEPTANCE EVALUATION
+# ============================================================
+
+st.subheader("KPI Acceptance Evaluation")
+
+st.caption(
+    "Each model is evaluated using its best Full feature-set "
+    "configuration. PASS requires all five acceptance criteria."
+)
+
+evaluation_rows = []
+
+for _, row in full_models.iterrows():
+
+    ap = row["average_precision"]
+    precision = row["precision_at_1000_budget"]
+    recall = row["recall_at_1000_budget"]
+    alerts = row["alerts_at_1000_budget"]
+    missed = row["missed_fraud_amount_share_at_1000_budget"]
+
+    checks = {
+        "AP": pd.notna(ap) and ap >= 0.50,
+        "Precision": (
+            pd.notna(precision) and precision >= 0.30
+        ),
+        "Recall": (
+            pd.notna(recall) and recall >= 0.58
+        ),
+        "Alerts": (
+            pd.notna(alerts) and alerts <= 1000
+        ),
+        "Missed Amount": (
+            pd.notna(missed) and missed <= 0.15
+        ),
+    }
+
+    passed = sum(checks.values())
+
+    evaluation_rows.append({
+        "Model": row["model"],
+        "Average Precision": ap,
+        "AP": "PASS" if checks["AP"] else "FAIL",
+        "Precision": precision,
+        "Precision KPI": (
+            "PASS" if checks["Precision"] else "FAIL"
+        ),
+        "Recall": recall,
+        "Recall KPI": (
+            "PASS" if checks["Recall"] else "FAIL"
+        ),
+        "Alerts": alerts,
+        "Alerts KPI": (
+            "PASS" if checks["Alerts"] else "FAIL"
+        ),
+        "Missed Amount Share": missed,
+        "Missed Amount KPI": (
+            "PASS" if checks["Missed Amount"] else "FAIL"
+        ),
+        "Score": f"{passed}/5",
+        "Overall Status": (
+            "PASS" if passed == 5 else "FAIL"
+        ),
+    })
+
+kpi_results = pd.DataFrame(evaluation_rows)
+
+# Show all five models in a consistent order.
+model_order = [
+    "CatBoost",
+    "LightGBM",
+    "XGBoost",
+    "TabM",
+    "TabICL",
+]
+
+kpi_results["_order"] = (
+    kpi_results["Model"]
+    .map({name: i for i, name in enumerate(model_order)})
+    .fillna(999)
+)
+
+kpi_results = (
+    kpi_results
+    .sort_values("_order")
+    .drop(columns="_order")
+)
+
+# Summary metrics
+pass_count = (
+    kpi_results["Overall Status"] == "PASS"
+).sum()
+
+col1, col2, col3 = st.columns(3)
+
+col1.metric("Models Evaluated", len(kpi_results))
+col2.metric("Models Passed", int(pass_count))
+col3.metric("Models Failed", int(len(kpi_results) - pass_count))
+
+# Detailed KPI table
+show_table(
+    kpi_results,
+    {
+        "Average Precision": "{:.4f}",
+        "Precision": "{:.2%}",
+        "Recall": "{:.2%}",
+        "Alerts": "{:,.0f}",
+        "Missed Amount Share": "{:.2%}",
+    }
+)
+
+if pass_count > 0:
+    passed_models = kpi_results.loc[
+        kpi_results["Overall Status"] == "PASS",
+        "Model"
+    ].tolist()
+
+    st.success(
+        "Models meeting all five acceptance criteria: "
+        + ", ".join(passed_models)
+    )
+else:
+    st.error(
+        "No model currently meets all five acceptance criteria."
+    )
+
+st.caption(
+    "Criteria: AP >= 0.50 | Precision >= 30% | "
+    "Recall >= 58% | Alerts <= 1,000 | "
+    "Missed Fraud Amount Share <= 15%."
 )
 
 
