@@ -1,0 +1,27 @@
+{
+  "validation_average_precision": 0.5344409304576312,
+  "review": {
+    "threshold": 0.17264965314640168,
+    "alerts": 989,
+    "tp": 328,
+    "fp": 661,
+    "fn": 228,
+    "precision": 0.3316481294236603,
+    "recall": 0.5899280575539568,
+    "missed_fraud_amount": 104145808.49000001,
+    "missed_fraud_amount_fraction": 0.1372846119313282
+  },
+  "block_candidate": {
+    "minimum_precision_constraint": 0.9,
+    "threshold": 0.8320339419260501,
+    "alerts": 206,
+    "tp": 186,
+    "fp": 20,
+    "fn": 370,
+    "precision": 0.9029126213592233,
+    "recall": 0.3345323741007194,
+    "missed_fraud_amount": 285756970.9,
+    "missed_fraud_amount_fraction": 0.3766837612139252
+  },
+  "warning": "Block threshold is a Validation candidate only. Do not enable automatic blocking without business approval."
+}

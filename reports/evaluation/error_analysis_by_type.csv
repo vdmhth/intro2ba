@@ -1,0 +1,3 @@
+type,rows,frauds,detected_frauds,missed_frauds,missed_fraud_amount,alerts
+CASH_OUT,336539,278,144,134,39256338.79,163
+TRANSFER,80777,278,184,94,64889469.7,826
