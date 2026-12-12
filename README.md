@@ -2,6 +2,15 @@
 
 Group project for the Business Analytics course. The project develops a classification model that flags potentially fraudulent payment transactions, deploys it as a real-time scoring service with an analyst review interface, and monitors its behaviour after deployment. The project requirements are described in the [course guideline](docs/guideline/Ecommerce_Fraud_Detection_Project_Announcement.pdf).
 
+## Analysis and report
+
+- [Business question and capacity](docs/business_understanding.md) and [review policy](docs/report/business_recommendations.md)
+- [Generation and cleaning](docs/report/data_generation_and_cleaning.md), [dictionary](docs/data_dictionary.md) and [account overlap](docs/synthetic_data_methodology.md)
+- [EDA findings](docs/report/exploratory_data_analysis.md), [selected features](docs/feature_spec_da.md) and [model comparison](docs/report/features_and_model.md)
+- [Cost scenarios and confusion counts](reports/evaluation/cost_analysis.md) and [limitations](docs/report/limitations_and_future_work.md)
+
+Rebuild the cost report from committed aggregates with `python -m scripts.cost_analysis`. No transaction file or refit is required.
+
 ## Model Handoff
 
 The handoff contains a fitted CatBoost pipeline for `TRANSFER` and `CASH_OUT` transactions. The proposed cutoff was selected on validation with a budget of up to 1,000 alerts and reused for both test and stream.
@@ -137,6 +146,10 @@ pip install -r requirements.txt
 Download the [Online Payments Fraud Detection Dataset](https://www.kaggle.com/datasets/rupakroy/online-payments-fraud-detection-dataset) and place `kaggle dataset.zip`, or the extracted `PS_20174392719_1491204439457_log.csv`, in `data/raw/`.
 
 Alternatively, you can skip the synthetic data generation step and download the [synthesized dataset here.](https://drive.google.com/file/d/1p4JeMKKXDRkuhWAEYI8U0cZw7iMURaL-/view?usp=sharing)
+
+For the published experiment, place the frozen enriched file at `data/interim/full_data.parquet.gzip`. Verify the [snapshot hash](docs/synthetic_data_methodology.md). Run [cleaning](notebooks/cleaning/download_and_clean_data.ipynb) with the original source to audit it. The default run preserves existing data. Run Kaggle EDA before merged EDA to create the raw parquet reference.
+
+For a new simulation only, enable the cleaning notebook's raw export, then run [generation](notebooks/data_generation/generate_fake_data.ipynb) from its directory. Its output is `data/processed/full_data.parquet.gzip`. Cleaning and merged EDA prefer the frozen interim file when both exist. Pass the intended path explicitly to training scripts. Keep new results separate from the published snapshot.
 
 Notebooks can be executed from the command line:
 

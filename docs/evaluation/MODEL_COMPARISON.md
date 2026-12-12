@@ -35,5 +35,4 @@ fraud label, so the Full-feature advantage may reflect generator assumptions
 and shortcut learning. Treat it as experimental synthetic-data performance,
 not production-grade expected performance.
 
-No monetary total cost is reported: the team has not supplied an approved
-false-positive review cost or a fraud loss/recovery fraction.
+The [cost comparison](../../reports/evaluation/cost_analysis.md) uses simulated false-alarm costs and loss fractions. The team has no approved monetary estimates.

@@ -48,7 +48,7 @@ service-level claim should be made.
 
 The selected Full feature set includes generated contextual variables that were
 conditionally generated using simulated fraud labels. This creates a
-target-leakage or shortcut-learning risk.
+target-leakage or shortcut-learning risk. The [account audit](../synthetic_data_methodology.md) identifies 9,250 training rows exposed to future pool membership.
 
 Full-feature performance must therefore be presented as experimental performance
 on the current synthetic dataset, not as expected real-world production performance.
