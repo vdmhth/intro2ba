@@ -39,6 +39,8 @@ Test should be reported once, without retuning.
 
 ## Cost matrix
 
+The [sensitivity study](../../reports/evaluation/cost_analysis.md) varies explicit assumptions over nine scenarios. Run `python -m scripts.cost_analysis` to reproduce it.
+
 Use the transparent formula:
 
 `Expected cost = FP * review_cost_per_FP + missed_fraud_amount * loss_fraction`
@@ -46,7 +48,7 @@ Use the transparent formula:
 `review_cost_per_FP` needs analyst time/cost per false alert. `loss_fraction` should
 represent the share of missed fraud amount that becomes an actual unrecovered loss.
 The current repository has no agreed review-cost value; it records `false_alert_cost`
-as null. Do not claim a numeric total cost until the group agrees both values.
+as null. Cost scenarios remain illustrative until both inputs are measured.
 
 ## Interpretation caution
 

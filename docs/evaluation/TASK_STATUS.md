@@ -1,11 +1,10 @@
 # Evaluation task status — Dương
 
-This status reflects the evaluation artifacts currently available on
-`feature/evaluation`.
+This summary covers the evaluation artifacts and the subsequent cost analysis.
 
 | Plan task | Status | Evidence / remaining gap |
 |---|---|---|
-| Cost matrix | Partial | Evaluation metrics support false-positive review cost and missed-fraud loss fraction. Business-approved cost assumptions are still unavailable, so no monetary total is claimed. |
+| Cost matrix | Scenarios complete | [Nine cost scenarios](../../reports/evaluation/cost_analysis.md) compare fixed policies. Evaluation metrics support false-positive review cost and missed-fraud loss fraction. Business-approved cost assumptions are still unavailable, so no monetary total is claimed. |
 | Evaluation metrics | Implemented | Precision, Recall, F1, specificity, alert rate, missed-fraud amount/share, Average Precision and ROC-AUC are supported. |
 | Rule-based baseline | Run on Validation | `rule_baselines_validation.csv` contains `isFlaggedFraud`, amount-cutoff and combined-rule results. The amount cutoff detects 230/556 fraud cases (41.37% recall), but generates 44,722 alerts with approximately 0.51% precision. `isFlaggedFraud` produces no alerts on this validation split. |
 | Class-imbalance experiment | Partial | Four LightGBM Full strategies were evaluated on the same Validation split: none, class weight, undersampling and SMOTE. Class weight achieved the highest AP (0.4333). This is not a complete grid across all model families and feature sets. |

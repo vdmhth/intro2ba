@@ -12,6 +12,8 @@ analyst capacity and limiting the value of fraud that passes undetected.
 - Missed fraud amount fraction: no more than 15%.
 
 ## Why these numbers
+
+See the [capacity calculation](../business_understanding.md) and [sensitivity results](../../reports/evaluation/cost_analysis.md) for the operational implications.
 They are anchored to the existing full-feature CatBoost Validation result:
 AP 0.5344; 989 alerts; precision 33.16%; recall 58.99%; missed fraud amount
 share 13.73%. Targets are rounded and slightly conservative. This makes the

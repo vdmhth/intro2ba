@@ -1,12 +1,14 @@
-# Feature Suggestions
+# Feature specification and selection
 
-This note, intended for the modelling module, lists the features suggested by the exploratory analysis of the Kaggle data (`notebooks/eda/eda_kaggle.ipynb`) and of the merged data with the synthetic contextual fields (`notebooks/eda/eda_merged.ipynb`). All figures refer to TRANSFER and CASH_OUT transactions within steps 1 to 281, which lie inside the training period under both split options considered. They are exploratory statistics, not estimates of model performance. The final feature set and preprocessing are decided by the modelling module and confirmed on the validation set.
+## Exported CatBoost inputs
 
-The modelling population must be agreed before training; the EDA focus on TRANSFER and CASH_OUT, where all labelled fraud occurs, does not by itself finalize the deployment scope.
+The [model metadata](../models/model.json) fixes the scoring scope to TRANSFER and CASH_OUT. Build history over all transaction types before filtering. Train on steps 1-281, validate on 282-335, test on 336-399 and replay 400-743.
+
+The twelve inputs in order are `amount_log`, `type`, `hour_sin`, `hour_cos`, `dest_prior_count`, `dest_recv_24h`, `user_agent`, `orig_account_age`, `dest_account_age`, `address_mismatch`, `failed_attempts` and `distance_to_billing`. The tables below include exploratory alternatives. Their statistics refer to the in-scope training population unless indicated.
 
 ## Inputs and target
 
-- Target: `isFraud`. It is never used as an input.
+- Target: `isFraud`. It is excluded from the model matrix but influences [synthetic generation](synthetic_data_methodology.md).
 - Used to build features, not as inputs: `step` (time-based split, `hour` and history features) and `nameDest` (recipient history in training and recipient state in the scoring API).
 - Not used: `nameOrig`, `isFlaggedFraud` and the balance columns (see "Excluded variables").
 
@@ -29,7 +31,7 @@ The recipient-history features are correlated with each other (absolute Spearman
 
 ## Synthetic contextual fields
 
-The six generated fields are candidate inputs.
+Full includes all six fields. Base excludes them.
 
 | Field | Type | Main evidence |
 |---|---|---|
@@ -89,5 +91,5 @@ The data contain no customer or device identifier, and the team keeps the origin
 
 - No fraudulent transaction exceeds 10,000,000 because of a simulation limit, so a model may learn that larger amounts are safe.
 - The high fraud rate at night reflects very low legitimate volume at night in the simulation; its strength in real payment data is not established by this analysis.
-- The generator samples the synthetic fields conditional on the label only, and their effect sizes are set by its weights, so their contribution reflects the generator's assumptions rather than observed fraud behaviour.
+- Transaction draws depend on labels and account draws use full-timeline membership. See the [overlap audit](synthetic_data_methodology.md).
 - The time-based recipient features shift across periods, consistent with changes in transaction volume (PSI against steps 1 to 281: `dest_recv_24h` 0.88 in validation and 2.01 in the stream, `dest_steps_since_last` 0.40 and 1.85; hour 0.24 in the stream). Amount, type, `dest_prior_count`, `is_new_dest` (0.010 or less) and the synthetic fields (below 0.001) stay stable. The effect of the shifting features on validation performance can be checked before relying on them.

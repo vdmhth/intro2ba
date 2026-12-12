@@ -23,6 +23,6 @@ We evaluated `TRANSFER` and `CASH_OUT` transactions. Train, validation, test, an
 | TabICLv2, raw-derived fields | Test | 552 | 332 / 712 | 60.1% | 46.6% | 19.4% |
 | TabICLv2, raw-derived fields | Stream | 2,358 | 1,647 / 3,752 | 69.8% | 43.9% | 22.8% |
 
-The exported CatBoost uses all six generated fields plus the selected transaction features. On the stream, its alert rate rose from 0.19% to 1.30% of in-scope transactions. The increase in review volume merits monitoring alongside recall and missed fraud amount. The context fields were generated conditionally on the fraud label, so the observed gain applies to this simulation.
+The exported CatBoost uses all six generated fields plus the selected transaction features. On the stream, its alert rate rose from 0.19% to 1.30% of in-scope transactions. Average arrivals fell from 12.88 to 9.65 alerts per hour as payment traffic fell. Monitor peak queue size alongside the alert rate. The context fields were generated conditionally on the fraud label, so the observed gain applies to this simulation.
 
 [CatBoost results](../../reports/tabular_holdout_catboost.json) · [TabICLv2 results](../../reports/tabular_holdout_tabicl.json) · [Exported model metadata](../../models/model.json)
