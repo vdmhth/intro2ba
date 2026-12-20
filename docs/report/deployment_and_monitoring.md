@@ -27,11 +27,16 @@ The golden-set check runs before every replay and after every deployment, and th
 
 ## Performance
 
-On a local laptop, one transaction takes 4.5 ms in the service (median) and 5.9 ms including HTTP. Batches of 2,000 transactions take 61 ms in the service, about 0.04 ms per transaction, and the replay client sustains about 11,000 transactions per second. The service uses about 270 MB of memory after loading and 333 MB after the full stream, within the 512 MB of the Render free plan. Hugging Face Spaces offers 16 GB on its free CPU tier and is the recommended target for the API.
+On a local laptop, one transaction takes 4.5 ms in the service (median) and 5.9 ms including HTTP. Batches of 2,000 transactions take 61 ms in the service, about 0.04 ms per transaction, and the replay client sustains about 11,000 transactions per second. The service uses about 270 MB of memory after loading and 333 MB after the full stream, within the 512 MB of the Render free plan.
+
+On the live Render free-tier deployment (`https://fraud-scoring-api-r3kg.onrender.com`), the golden-set check passes with maximum score difference `8.7e-19` on 1,000 engineered rows and `1.7e-18` on 30,910 raw step-400 transactions (0 decision or history-feature mismatches). Across 15 warm single-transaction requests (with SHAP explanations), median server latency is 9.3 ms (p95 11.7 ms) and median HTTP round-trip is 205 ms (p95 231 ms). Batches of 2,000 transactions take 456 ms median on the server (0.25 ms per transaction; 1.60 s HTTP round-trip).
 
 ## Deployment
 
-The repository contains a Dockerfile for the API, a Dockerfile for the Streamlit dashboard, a Render blueprint (`render.yaml`) and a script that assembles upload-ready Hugging Face Space folders. The dashboard can also run on Streamlit Community Cloud. Deployment needs an account owned by a team member; `docs/deployment.md` lists the commands.
+Both services are deployed publicly on the Render free tier via the repository's Blueprint (`render.yaml`) and Docker build files (`Dockerfile` and `deploy/dashboard.Dockerfile`). The dashboard connects to the scoring API via `API_URL` and authenticates history resets via `ADMIN_TOKEN`. Free Render instances spin down after 15 minutes of inactivity, so the first request after an idle period incurs a cold start of roughly 40–60 seconds; the replay client retries automatically.
+
+- **Live API**: <https://fraud-scoring-api-r3kg.onrender.com> (interactive docs at `/docs`)
+- **Live review queue**: <https://fraud-review-dashboard.onrender.com>
 
 The Streamlit dashboard has four pages. The **review queue** lists alerts by tier and score, shows the score, risk factors and model inputs of a selected alert, and records the analyst's outcome (confirmed fraud, legitimate or escalate) with a note. **Live scoring** replays the first stream hour through the API in batches and offers what-if scoring of a single transaction. **Monitoring** shows rolling performance, alert volume, PSI by feature, the trigger log and the Evidently reports. **Service status** shows the model version, history state and offline metrics.
 

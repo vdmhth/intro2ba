@@ -7,8 +7,8 @@ This runbook covers Modules 6 and 7: the scoring API, the analyst review queue, 
 | Component | Code | Output |
 |---|---|---|
 | Online recipient history | `src/fraud/features/online.py` | Same history features as `build_features`, one transaction at a time |
-| Scoring API (FastAPI) | `app/api/main.py`, `app/api/service.py` | `/predict`, `/predict/features`, `/health`, `/model`, `/metrics`, `/admin/reset` |
-| Review queue (Streamlit) | `app/dashboard/app.py` | Review queue, live scoring, monitoring and service pages |
+| Scoring API (FastAPI) | `app/api/main.py`, `app/api/schemas.py`, `app/api/service.py` | `/predict`, `/predict/features`, `/health`, `/model`, `/metrics`, `/admin/reset` |
+| Review queue (Streamlit) | `app/dashboard/app.py`, `app/dashboard/ui/` | Review queue, live scoring, monitoring and service pages |
 | Serving artifacts | `scripts/build_serving_artifacts.py` | `models/serving.json`, `models/recipient_history.npz`, reference samples, golden sets |
 | Drift stream | `src/fraud/data/generator.py`, `scripts/make_drift_stream.py` | `data/stream/stream_{natural,drift,control}.parquet`, `drift_params.json` |
 | Golden-set check | `scripts/check_golden_set.py` | `reports/monitoring/golden_set_check.json` |
@@ -107,9 +107,24 @@ The script computes daily (24-step) and rolling three-day metrics, PSI against t
 
 ## 7. Deploy
 
-Two free-tier options are prepared. Both need an account owned by a team member; the API URL is then shared with the dashboard through `API_URL`.
+Both services are deployed publicly on the Render free tier via `render.yaml`:
 
-### Hugging Face Spaces (recommended for the API: 16 GB RAM on the free CPU tier)
+- **Live API**: <https://fraud-scoring-api-r3kg.onrender.com> (`/docs`, `/health`)
+- **Live review queue**: <https://fraud-review-dashboard.onrender.com>
+
+### Render (deployed)
+
+`render.yaml` defines both services on the free plan. In Render, choose **New > Blueprint**, select the GitHub repository and set `API_URL` and `ADMIN_TOKEN` on `fraud-review-dashboard` to match `fraud-scoring-api`. The API uses about 270 MB of memory after loading the model and history and about 333 MB after replaying the full stream, within the 512 MB free limit. Free Render services sleep after 15 minutes without traffic, so the first request after idle can take close to a minute; the replay client retries for that reason.
+
+Verify the deployed API with the golden-set check and latency benchmark:
+
+```bash
+python -m scripts.check_golden_set --api-url https://fraud-scoring-api-r3kg.onrender.com --admin-token <token> --benchmark
+```
+
+### Hugging Face Spaces (optional Docker bundle)
+
+`scripts/prepare_hf_space.py` packages standalone Docker Space folders (note: Hugging Face requires a PRO subscription to host Docker Spaces on `cpu-basic`):
 
 ```bash
 python -m scripts.prepare_hf_space
@@ -118,19 +133,9 @@ hf upload <user>/fraud-scoring-api build/hf-api . --repo-type=space
 hf upload <user>/fraud-review-dashboard build/hf-dashboard . --repo-type=space
 ```
 
-Create both Spaces first with the Docker SDK. In the API Space, add the secret `ADMIN_TOKEN`. In the dashboard Space, add the variable `API_URL=https://<user>-fraud-scoring-api.hf.space` and the same `ADMIN_TOKEN` as a secret. Then run the golden-set check against the public URL:
-
-```bash
-python -m scripts.check_golden_set --api-url https://<user>-fraud-scoring-api.hf.space --admin-token <token>
-```
-
-### Render
-
-`render.yaml` defines both services on the free plan. In Render, choose **New > Blueprint**, select the GitHub repository and enter `API_URL` for the dashboard when asked. The API uses about 270 MB of memory after loading the model and history and about 333 MB after replaying the full stream, within the 512 MB free limit. Free Render services sleep after 15 minutes without traffic, so the first request can take close to a minute; the replay client retries for that reason.
-
 ### Streamlit Community Cloud (dashboard only)
 
-Point a new app at `app/dashboard/app.py` on the project branch. Streamlit reads `app/dashboard/requirements.txt`. Add `API_URL` and `ADMIN_TOKEN` under **Secrets**.
+Point a new app at `app/dashboard/app.py` on `main`. Streamlit reads `app/dashboard/requirements.txt`. Add `API_URL` and `ADMIN_TOKEN` under **Secrets**.
 
 ## Tests
 

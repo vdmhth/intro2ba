@@ -58,11 +58,15 @@ A static evaluation report is available at:
 
 ## Deployment and Monitoring
 
-The model is served by a FastAPI service that computes recipient-history features online, and a Streamlit dashboard provides the analyst review queue, live scoring and monitoring pages. The [deployment and monitoring report](docs/report/deployment_and_monitoring.md) describes the results and the [deployment runbook](docs/deployment.md) lists every command.
+The model is served by a FastAPI service that computes recipient-history features online, and a Streamlit dashboard provides the analyst review queue, live scoring and monitoring pages. Both services are deployed on Render using [`render.yaml`](render.yaml). The [deployment and monitoring report](docs/report/deployment_and_monitoring.md) describes the results and the [deployment runbook](docs/deployment.md) lists every command.
+
+- **Live API**: <https://fraud-scoring-api-r3kg.onrender.com> (interactive docs: [/docs](https://fraud-scoring-api-r3kg.onrender.com/docs))
+- **Live review queue**: <https://fraud-review-dashboard.onrender.com>
 
 | Check | Result |
 |---|---|
-| Golden set: API scores against offline scores | Maximum difference 0.0 on 1,000 engineered rows and on 30,910 raw transactions |
+| Golden set (live Render API vs offline scores) | Max difference `8.7e-19` on 1,000 engineered rows and `1.7e-18` on 30,910 raw rows (0 mismatches) |
+| Live cloud latency (Render free tier) | 9.3 ms server median (205 ms HTTP round-trip) per single payment; 456 ms per batch of 2,000 (0.25 ms/tx) |
 | Full stream replay through the API, steps 400–743 | 3,321 alerts and 2,243 frauds detected, identical to the handoff |
 | Retraining triggers on the drift scenario | Data drift at step 568 (label-free), concept drift at step 688 (rolling recall 38%) |
 

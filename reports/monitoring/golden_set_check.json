@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-12-09T15:34:42+00:00",
-  "target": "http://localhost:8000",
+  "checked_at": "2026-12-20T12:21:46+00:00",
+  "target": "https://fraud-scoring-api-r3kg.onrender.com",
   "model_version": "catboost-1.2.10-afec7ad1f0a7",
   "tolerance": 1e-06,
   "review_threshold": 0.17264965314640168,
   "model_parity": {
     "rows": 1000,
-    "max_abs_difference": 0.0,
+    "max_abs_difference": 8.673617379884035e-19,
     "rows_above_tolerance": 0,
     "alert_decision_mismatches": 0,
     "passed": true
   },
   "end_to_end_parity": {
     "rows": 14393,
-    "max_abs_difference": 0.0,
+    "max_abs_difference": 1.734723475976807e-18,
     "rows_above_tolerance": 0,
     "alert_decision_mismatches": 0,
     "passed": true,
@@ -25,5 +25,16 @@
     "raw_rows_sent": 30910,
     "frauds_in_scope": 16
   },
-  "passed": true
+  "passed": true,
+  "latency": {
+    "single_runs": 15,
+    "single_server_ms_p50": 9.34,
+    "single_server_ms_p95": 11.71,
+    "single_round_trip_ms_p50": 205.39,
+    "single_round_trip_ms_p95": 230.82,
+    "batch_size": 2000,
+    "batch_server_ms_p50": 455.93,
+    "batch_round_trip_ms_p50": 1603.37,
+    "batch_ms_per_transaction": 0.2544
+  }
 }
