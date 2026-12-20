@@ -18,3 +18,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Deployment bundles (scripts/prepare_hf_space.py)
+build/
