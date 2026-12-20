@@ -1,0 +1,84 @@
+{
+  "model_file": "model.joblib",
+  "model_metadata": "model.json",
+  "model": "catboost",
+  "model_version": "catboost-1.2.10-afec7ad1f0a7",
+  "scope": [
+    "TRANSFER",
+    "CASH_OUT"
+  ],
+  "input_columns": [
+    "amount_log",
+    "type",
+    "hour_sin",
+    "hour_cos",
+    "dest_prior_count",
+    "dest_recv_24h",
+    "user_agent",
+    "orig_account_age",
+    "dest_account_age",
+    "address_mismatch",
+    "failed_attempts",
+    "distance_to_billing"
+  ],
+  "thresholds": {
+    "review": 0.17264965314640168,
+    "priority_review": 0.38772033263478123
+  },
+  "threshold_source": {
+    "review": "Validation cutoff at the 1,000-alert budget (models/model.json)",
+    "priority_review": "Validation cutoff at the 500-alert budget (reports/tabular_benchmark_catboost.json)"
+  },
+  "history_file": "recipient_history.npz",
+  "history_snapshot_step": 399,
+  "periods": {
+    "train_end": 281,
+    "validation_end": 335,
+    "test_end": 399,
+    "stream_end": 743
+  },
+  "data_file": "full_data.parquet.gzip",
+  "data_sha256": "e71eb7c7446b8b4ae9512087b8ed4ae9555547c31a36f44eaca6785761bfd264",
+  "offline_replay": {
+    "validation": {
+      "rows": 417316,
+      "frauds": 556,
+      "average_precision": 0.5344409304576312,
+      "alerts": 989,
+      "alert_rate": 0.0023699067373405287,
+      "frauds_detected": 328,
+      "false_alerts": 661,
+      "precision": 0.3316481294236603,
+      "recall": 0.5899280575539568,
+      "missed_fraud_amount": 104145808.49000001,
+      "missed_fraud_amount_fraction": 0.1372846119313282
+    },
+    "test": {
+      "rows": 424920,
+      "frauds": 712,
+      "average_precision": 0.6328560690624829,
+      "alerts": 824,
+      "alert_rate": 0.0019391885531394144,
+      "frauds_detected": 431,
+      "false_alerts": 393,
+      "precision": 0.5230582524271845,
+      "recall": 0.6053370786516854,
+      "missed_fraud_amount": 117327354.19,
+      "missed_fraud_amount_fraction": 0.09893905230641957
+    },
+    "stream": {
+      "rows": 255266,
+      "frauds": 3752,
+      "average_precision": 0.6748673130652045,
+      "alerts": 3321,
+      "alert_rate": 0.013009958239640218,
+      "frauds_detected": 2243,
+      "false_alerts": 1078,
+      "precision": 0.6753989762119843,
+      "recall": 0.5978144989339019,
+      "missed_fraud_amount": 804819797.4,
+      "missed_fraud_amount_fraction": 0.13882441484728666
+    }
+  },
+  "model_sha256_prefix": "afec7ad1f0a7"
+}
