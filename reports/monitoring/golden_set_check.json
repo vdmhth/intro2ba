@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-09T15:34:42+00:00",
+  "target": "http://localhost:8000",
+  "model_version": "catboost-1.2.10-afec7ad1f0a7",
+  "tolerance": 1e-06,
+  "review_threshold": 0.17264965314640168,
+  "model_parity": {
+    "rows": 1000,
+    "max_abs_difference": 0.0,
+    "rows_above_tolerance": 0,
+    "alert_decision_mismatches": 0,
+    "passed": true
+  },
+  "end_to_end_parity": {
+    "rows": 14393,
+    "max_abs_difference": 0.0,
+    "rows_above_tolerance": 0,
+    "alert_decision_mismatches": 0,
+    "passed": true,
+    "scope_mismatches": 0,
+    "history_feature_mismatches": {
+      "dest_prior_count": 0,
+      "dest_recv_24h": 0
+    },
+    "raw_rows_sent": 30910,
+    "frauds_in_scope": 16
+  },
+  "passed": true
+}
